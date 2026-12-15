@@ -26,29 +26,29 @@ Before you can use `devcheck`, you need to create a `.devcheck.rb` file. A sampl
 is below along with other useful information.
 
 ```ruby
-name "devcheck"  # Project Name
-id "devcheck"    # Project ID
+name "devcheck"          # Project Name
+id "devcheck"            # Project ID
 
-environment "macos" do # An environment
-  platform :macos      # The required platform
+environment "macos" do   # An environment for macOS
+  platform :macos        # macOS platform check
 end
 
-command "ruby"   # A command needed
-command "git"    # Another command needed
+environment "windows" do # Another environment, but for Windows
+  platform :windows      # Windows platform check
+end
 
-file "README.md" # A file needed
-file "LICENSE"   # Another file needed
+command "ruby"           # A command needed
+command "git"            # Another command needed
+
+file "README.md"         # A file needed
+file "LICENSE"           # Another file needed
 ```
 - `name "name"` refers to the project's display-name/whatever the project is called.
 - `id "name"` refers to the project's stable machine/repository-style identifier
 - `command "name"` refers to a specific command that is required to be in your system's PATH variable.
 - `file "path"` refers to a specific file that is required by the program in the project directory for it to function properly.
 - `environment "env"` refers to creating a group of commands and files to have multiple `devchecks` in one project
-- `platform :platform` refers to having a required platform check for macOS (`platform :macos`) or Windows (`platform :windows`)
-
-### Platforms
-You can now set required 
-
+- `platform :platform` refers to having a required platform check if the app requires a specific operating system.
 
 ## Usage
 `devcheck` can be run by typing `devcheck` in your terminal. All you need is to have a
