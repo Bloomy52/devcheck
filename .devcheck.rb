@@ -9,6 +9,14 @@
 name "devcheck"
 id "devcheck"
 
+environment "macos" do
+  platform :macos
+end
+
+environment "windows" do
+  platform :windows
+end
+
 command "ruby"
 command "bundle"
 command "git"
