@@ -29,6 +29,10 @@ is below along with other useful information.
 name "devcheck"  # Project Name
 id "devcheck"    # Project ID
 
+environment "macos" do # An environment
+  platform :macos      # The required platform
+end
+
 command "ruby"   # A command needed
 command "git"    # Another command needed
 
@@ -39,6 +43,11 @@ file "LICENSE"   # Another file needed
 - `id "name"` refers to the project's stable machine/repository-style identifier
 - `command "name"` refers to a specific command that is required to be in your system's PATH variable.
 - `file "path"` refers to a specific file that is required by the program in the project directory for it to function properly.
+- `environment "env"` refers to creating a group of commands and files to have multiple `devchecks` in one project
+- `platform :platform` refers to having a required platform check for macOS (`platform :macos`) or Windows (`platform :windows`)
+
+### Platforms
+You can now set required 
 
 
 ## Usage
@@ -71,31 +80,6 @@ All checks passed!
 ```
 And there are even colors too! Green if you pass a check and red if a check is failed.
 
-### Environments
-Starting with `devcheck` version `0.4.0`, you can now add environments to check
-separate development environments. Check out an example of a `.devcheck.rb` file
-```ruby
-name "IsUnicodeText?"
-id "isunicodetext"
-
-environment "vb" do
-    command "msbuild"
-    file "IsUnicodeText.slnx"
-    file "IsUnicodeText\\IsUnicodeText.vbproj"
-    file "IsUnicodeText\\Form1.vb"
-    file "IsUnicodeText\\Form1.Designer.vb"
-    file "IsUnicodeText\\App.config"
-end
-
-environment "c" do
-    command "cl"
-    file "test_unicode.c"
-end
-
-command "git"
-```
-And when you want to call the `vb` environment, all you need to do type `devcheck vb` and you get
-the checks for what is in the `vb` environment along with what is in the shared portion. 
 
 ### Exit Codes
 This program uses exit codes to help indicate the status of the program.
