@@ -15,6 +15,7 @@ $project_name = ""
 $project_id = ""
 $environment = ""
 $argument = ""
+$platforms = []
 
 require 'rubygems'
 # Define Functions
@@ -48,6 +49,10 @@ def file(name)
   $files << [name, $environment]
 end
 
+def platform(platform)
+  $platforms << [platform, $environment]
+end
+
 def get_version
   spec = Gem.loaded_specs["devcheck"]
   if spec.nil?
@@ -55,6 +60,14 @@ def get_version
     spec = Gem::Specification.load(path)
   end
   spec.version
+end
+
+def current_platform?(platform)
+  case platform
+  when :windows then Gem.win_platform?
+  when :macos   then Gem::Platform.local.os == "darwin"
+  else puts "Unknown platform: #{platform.inspect}"
+  end
 end
 
 def command_exists?(cmd)
@@ -80,6 +93,15 @@ def file_exists?(file)
   end
 end
 
+def platform_exists?(platform)
+  if current_platform?(platform)
+    puts "\e[32m✓ #{platform}\e[0m"
+  else
+    puts "\e[31m✗ #{platform}\e[0m"
+    $failures += 1
+  end
+end
+
 begin
   load ".devcheck.rb"
 rescue LoadError
@@ -100,12 +122,25 @@ puts ""
 puts "Checking Development Environment"
 puts ""
 
+if $platforms.empty?
+  puts "No Platform specified"
+else
+  puts "Platform:"
+  $platforms.each do |platform, env|
+    if env == $argument or env == ""
+      platform_exists?(platform)
+    end
+  end
+end
+
+puts ""
+
 if $commands.empty?
   puts "No Commands Specified."
 else
   puts "Commands:"
   $commands.each do |cmd, env|
-    if env == $argument or env == "" or $argument == ""
+    if env == $argument or env == ""
       command_exists?(cmd)
     end
   end
@@ -118,11 +153,14 @@ if $files.empty?
 else
   puts "Files:"
   $files.each do |file, env|
-    if env == $argument or env == "" or $argument == ""
+    if env == $argument or env == ""
       file_exists?(file)
     end
   end
 end
+
+
+
 
 puts ""
 
